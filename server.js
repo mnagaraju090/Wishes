@@ -6,6 +6,7 @@ const multer = require('multer');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const IS_VERCEL = Boolean(process.env.VERCEL);
 
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
@@ -14,10 +15,23 @@ const CONFIG_PATH = path.join(DATA_DIR, 'config.json');
 const UPLOADS_DIR = path.join(PUBLIC_DIR, 'images', 'uploads');
 const MUSIC_DIR = path.join(PUBLIC_DIR, 'music');
 
-// Ensure required directories exist
-[DATA_DIR, UPLOADS_DIR, MUSIC_DIR].forEach((dir) => {
-  fs.mkdirSync(dir, { recursive: true });
-});
+let bundledConfig = null;
+try {
+  bundledConfig = require('./data/config.json');
+} catch (_err) {
+  bundledConfig = null;
+}
+
+// Ensure required directories exist (skip on read-only serverless filesystems)
+if (!IS_VERCEL) {
+  [DATA_DIR, UPLOADS_DIR, MUSIC_DIR].forEach((dir) => {
+    try {
+      fs.mkdirSync(dir, { recursive: true });
+    } catch (err) {
+      console.warn('Could not create directory:', dir, err.message);
+    }
+  });
+}
 
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -29,6 +43,7 @@ function loadConfig() {
     const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
     return JSON.parse(raw);
   } catch (err) {
+    if (bundledConfig) return JSON.parse(JSON.stringify(bundledConfig));
     console.error('Failed to read config.json:', err.message);
     return {
       projectTitle: 'Forever With You ❤️ – A New Beginning 2027',
@@ -45,6 +60,9 @@ function loadConfig() {
 }
 
 function saveConfig(cfg) {
+  if (IS_VERCEL) {
+    throw new Error('Saving changes requires running locally (Vercel storage is read-only).');
+  }
   fs.writeFileSync(CONFIG_PATH, JSON.stringify(cfg, null, 2), 'utf8');
 }
 
@@ -54,15 +72,17 @@ function sanitizeText(val, maxLen = 4000) {
 }
 
 // Multer storage for photo uploads
-const photoStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '').toLowerCase();
-    const safeExt = ['.jpg', '.jpeg', '.png', '.webp', '.gif'].includes(ext) ? ext : '.jpg';
-    const id = `${Date.now()}-${crypto.randomBytes(5).toString('hex')}`;
-    cb(null, `memory-${id}${safeExt}`);
-  }
-});
+const photoStorage = IS_VERCEL
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
+      filename: (_req, file, cb) => {
+        const ext = path.extname(file.originalname || '').toLowerCase();
+        const safeExt = ['.jpg', '.jpeg', '.png', '.webp', '.gif'].includes(ext) ? ext : '.jpg';
+        const id = `${Date.now()}-${crypto.randomBytes(5).toString('hex')}`;
+        cb(null, `memory-${id}${safeExt}`);
+      }
+    });
 
 const photoUpload = multer({
   storage: photoStorage,
@@ -75,19 +95,21 @@ const photoUpload = multer({
 });
 
 // Multer storage for optional custom romantic background music
-const musicStorage = multer.diskStorage({
-  destination: (_req, _file, cb) => cb(null, MUSIC_DIR),
-  filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '').toLowerCase();
-    const safeExt = ['.mp3', '.wav', '.ogg', '.m4a'].includes(ext) ? ext : '.mp3';
-    const base = path.basename(file.originalname || 'track', ext)
-      .toLowerCase()
-      .replace(/[^a-z0-9-_]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 40) || 'romantic-track';
-    cb(null, `${base}-${Date.now()}${safeExt}`);
-  }
-});
+const musicStorage = IS_VERCEL
+  ? multer.memoryStorage()
+  : multer.diskStorage({
+      destination: (_req, _file, cb) => cb(null, MUSIC_DIR),
+      filename: (_req, file, cb) => {
+        const ext = path.extname(file.originalname || '').toLowerCase();
+        const safeExt = ['.mp3', '.wav', '.ogg', '.m4a'].includes(ext) ? ext : '.mp3';
+        const base = path.basename(file.originalname || 'track', ext)
+          .toLowerCase()
+          .replace(/[^a-z0-9-_]+/g, '-')
+          .replace(/^-+|-+$/g, '')
+          .slice(0, 40) || 'romantic-track';
+        cb(null, `${base}-${Date.now()}${safeExt}`);
+      }
+    });
 
 const musicUpload = multer({
   storage: musicStorage,
@@ -109,6 +131,9 @@ app.get('/api/config', (_req, res) => {
 
 // API: Update personalization (recipient name, sender, love letter, date, hero text, promises)
 app.put('/api/config', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(501).json({ ok: false, error: 'Personalization saves are only supported when running locally.' });
+  }
   const cfg = loadConfig();
   const body = req.body || {};
 
@@ -167,6 +192,9 @@ app.get('/api/photos', (_req, res) => {
 
 // API: Upload a new personal memory photo
 app.post('/api/photos', photoUpload.single('photo'), (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(501).json({ ok: false, error: 'Photo uploads are only supported when running locally.' });
+  }
   if (!req.file) {
     return res.status(400).json({ ok: false, error: 'Please choose an image file to upload.' });
   }
@@ -193,6 +221,9 @@ app.post('/api/photos', photoUpload.single('photo'), (req, res) => {
 
 // API: Update caption/title of a gallery photo
 app.patch('/api/photos/:id', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(501).json({ ok: false, error: 'Photo edits are only supported when running locally.' });
+  }
   const cfg = loadConfig();
   const photo = (cfg.gallery || []).find((item) => item.id === req.params.id);
   if (!photo) {
@@ -207,6 +238,9 @@ app.patch('/api/photos/:id', (req, res) => {
 
 // API: Delete a photo (removes uploaded file if non-default)
 app.delete('/api/photos/:id', (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(501).json({ ok: false, error: 'Deleting photos is only supported when running locally.' });
+  }
   const cfg = loadConfig();
   const idx = (cfg.gallery || []).findIndex((item) => item.id === req.params.id);
   if (idx === -1) {
@@ -258,6 +292,9 @@ app.get('/api/music', (_req, res) => {
 
 // API: Upload custom romantic song
 app.post('/api/music', musicUpload.single('audio'), (req, res) => {
+  if (IS_VERCEL) {
+    return res.status(501).json({ ok: false, error: 'Audio uploads are only supported when running locally.' });
+  }
   if (!req.file) {
     return res.status(400).json({ ok: false, error: 'Please choose an audio file.' });
   }
@@ -298,7 +335,11 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`\n  Forever With You - A New Beginning 2027`);
-  console.log(`  Server running at: http://localhost:${PORT}\n`);
-});
+if (!IS_VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n  Forever With You - A New Beginning 2027`);
+    console.log(`  Server running at: http://localhost:${PORT}\n`);
+  });
+}
+
+module.exports = app;
