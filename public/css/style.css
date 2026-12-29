@@ -55,6 +55,7 @@ html, body {
 
 body.book-mode {
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background:
     radial-gradient(circle at 22% 18%, rgba(92, 18, 47, 0.42) 0%, transparent 45%),
@@ -260,6 +261,16 @@ a { color: inherit; text-decoration: none; }
   text-transform: uppercase;
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rotate-pill {
+  display: none;
+}
+
 .icon-pill {
   display: inline-flex;
   align-items: center;
@@ -285,7 +296,8 @@ a { color: inherit; text-decoration: none; }
   z-index: 10;
   width: 100%;
   height: 100vh;
-  padding: 66px 20px 84px;
+  height: 100dvh;
+  padding: calc(66px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2072,22 +2084,41 @@ a { color: inherit; text-decoration: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ==========================================================================
-   RESPONSIVE LAYOUT (Keep Bookmarks & Music Dock Clear + Mobile Single Page)
+   RESPONSIVE LAYOUT (Desktop, Mobile Portrait & Mobile Landscape 2-Page Book)
    ========================================================================== */
 @media (max-width: 1440px) {
   .bm-tab span:not(.bm-num) { display: none; }
   .bm-tab { padding: 7px 11px; }
 }
 
-@media (max-width: 899px) {
-  :root {
-    --book-w: min(500px, 92vw);
-    --book-h: calc(100vh - 182px);
+@media (hover: none) and (pointer: coarse), (max-width: 1024px) {
+  .rotate-pill {
+    display: inline-flex;
   }
-  .site-nav { padding: 0 14px; }
+}
+
+/* Mobile Portrait: clean single-page swipeable book */
+@media (max-width: 899px) and (orientation: portrait) {
+  :root {
+    --book-w: min(500px, calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    --book-h: calc(100vh - 168px);
+    --book-h: calc(100dvh - 168px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .site-nav {
+    padding: env(safe-area-inset-top) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));
+    height: calc(56px + env(safe-area-inset-top));
+  }
   .chapter-indicator { display: none; }
   .pill-text { display: none; }
-  .book-stage { padding: 62px 12px 92px; }
+  .icon-pill { padding: 8px 12px; }
+  .book-stage {
+    padding: calc(60px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(84px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  }
+  .closed-book {
+    height: min(600px, calc(100dvh - 128px));
+    min-height: 0;
+  }
+  .book-cover-front { padding: 28px 24px 28px 42px; }
   .open-book-shell { gap: 8px; }
   .page-arrow {
     position: fixed;
@@ -2097,8 +2128,8 @@ a { color: inherit; text-decoration: none; }
     height: 38px;
     font-size: 0.85rem;
   }
-  .page-arrow.prev { left: 6px; }
-  .page-arrow.next { right: 6px; }
+  .page-arrow.prev { left: max(6px, env(safe-area-inset-left)); }
+  .page-arrow.next { right: max(6px, env(safe-area-inset-right)); }
 
   .book-spine-shadow,
   .book-stack-left,
@@ -2115,17 +2146,143 @@ a { color: inherit; text-decoration: none; }
   .book-page.mobile-active {
     display: flex;
   }
-  .page-inner { padding: 26px 22px 44px; }
+  .page-inner { padding: 24px 20px 42px; }
+  .memories-2026-inner { padding: 20px 18px 36px; }
+  .temples-page-inner { padding: 20px 16px 38px; gap: 10px; }
+  .festival-page-inner { padding: 20px 16px 38px; gap: 10px; }
   .book-bookmarks {
     left: 50%;
     transform: translateX(-50%);
-    bottom: 18px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .music-dock {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    bottom: 10px;
-  }
+  .book-bookmarks::-webkit-scrollbar { display: none; }
   .form-row { grid-template-columns: 1fr; }
+}
+
+/* Mobile Landscape: full facing 2-page open storybook sized for short viewports */
+@media (orientation: landscape) and (max-height: 580px) {
+  :root {
+    --book-w: min(calc(100vw - 102px - env(safe-area-inset-left) - env(safe-area-inset-right)), 960px);
+    --book-h: calc(100vh - 96px);
+    --book-h: calc(100dvh - 96px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+  .site-nav {
+    height: calc(40px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));
+  }
+  .nav-brand-btn { padding: 4px 12px; font-size: 0.88rem; gap: 7px; }
+  .chapter-indicator { padding: 3px 12px; font-size: 0.64rem; letter-spacing: 0.6px; }
+  .icon-pill { padding: 5px 10px; font-size: 0.72rem; gap: 5px; }
+  .rotate-pill { display: inline-flex; }
+
+  .book-stage {
+    padding: calc(44px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));
+  }
+
+  /* Compact closed hardcover cover in landscape */
+  .closed-book {
+    width: min(390px, 66vw);
+    height: calc(100dvh - 64px);
+    min-height: 0;
+  }
+  .book-cover-front { padding: 14px 20px 14px 36px; }
+  .cover-ornament-frame { inset: 10px 10px 10px 26px; }
+  .cover-spine-rib { left: 16px; }
+  .cover-eyebrow { margin-bottom: 6px; font-size: 0.6rem; }
+  .intro-heart-wrap { width: 54px; height: 54px; margin-bottom: 6px; }
+  .intro-heart { font-size: 1.9rem; }
+  .cover-book-title { font-size: 1.55rem; margin-bottom: 4px; }
+  .cover-book-subtitle { font-size: 0.78rem; margin-bottom: 4px; }
+  .cover-recipient { font-size: 1.05rem; margin-bottom: 10px; }
+  .btn-intro { padding: 8px 18px; font-size: 0.78rem; }
+  .intro-hint { margin-top: 6px; font-size: 0.62rem; }
+
+  /* Two-page open book layout */
+  .open-book-shell { gap: 10px; }
+  .page-arrow { width: 34px; height: 34px; font-size: 0.78rem; }
+  .book-hardcover-back { inset: -6px -8px -7px -8px; border-radius: 14px; }
+  .book-spine-shadow { width: 42px; }
+  .page-inner { padding: 14px 16px 26px; }
+  .page-tag, .compact-tag { font-size: 0.56rem; padding: 2px 9px; margin-bottom: 5px; letter-spacing: 1px; }
+  .page-title, .compact-title, .temples-title, .festival-title, .memories-2026-title { font-size: 1.18rem; margin-bottom: 4px; }
+  .happy-memories-title { font-size: 1.02rem; }
+  .page-subtitle, .compact-sub { font-size: 0.66rem; margin-bottom: 8px; }
+  .page-number { bottom: 6px; font-size: 0.58rem; }
+  .left-num { left: 12px; }
+  .right-num { right: 12px; }
+  .page-corner-curl { width: 26px; height: 26px; }
+
+  /* Page 1 Hero & Page 2 Countdown */
+  .hero-title { font-size: 1.32rem; margin-bottom: 6px; }
+  .hero-subtitle { font-size: 0.72rem; margin-bottom: 8px; }
+  .hero-dedication { font-size: 0.7rem; margin-bottom: 10px; }
+  .countdown-grid { grid-template-columns: repeat(2, minmax(76px, 98px)); gap: 7px; margin: 2px auto 8px; }
+  .countdown-card { height: 64px; border-radius: 12px; }
+  .cd-number { font-size: 1.45rem; }
+  .cd-label { font-size: 0.54rem; margin-top: 2px; }
+  .countdown-footer { gap: 5px; }
+  .target-pill { font-size: 0.6rem; padding: 3px 9px; }
+
+  /* Page 3 Envelope & Page 4 Letter */
+  .envelope-wrapper { width: min(215px, 68%); margin-top: 2px; }
+  .wax-seal { width: 34px; height: 34px; font-size: 0.85rem; }
+  .envelope-caption { margin-top: 8px; font-size: 0.64rem; }
+  .letter-page-inner { padding: 14px 18px 26px; }
+  .letter-date { font-size: 0.58rem; margin-bottom: 6px; }
+  .letter-typed-content { font-size: 0.94rem; line-height: 1.42; }
+  .letter-actions { padding-top: 6px; gap: 5px; }
+  .btn-letter { padding: 4px 10px; font-size: 0.62rem; }
+  .parchment-corner { width: 14px; height: 14px; }
+  .parchment-corner.top-left { top: 8px; left: 10px; }
+  .parchment-corner.top-right { top: 8px; right: 10px; }
+  .parchment-corner.bottom-left { bottom: 8px; left: 10px; }
+  .parchment-corner.bottom-right { bottom: 8px; right: 10px; }
+
+  /* Photo Pages (5–14) */
+  .temples-page-inner, .festival-page-inner { padding: 12px 14px 24px; gap: 6px; }
+  .temples-grid, .festival-pair-grid { gap: 7px; }
+  .temple-card, .festival-card { border-radius: 10px; }
+  .temple-order-badge { top: 4px; left: 4px; min-width: 22px; height: 18px; font-size: 0.56rem; padding: 0 5px; }
+  .temple-zoom-icon { width: 22px; height: 22px; font-size: 0.58rem; bottom: 5px; right: 5px; }
+  .memories-2026-inner { padding: 12px 16px 24px; gap: 5px; }
+  .memories-2026-frame { border-radius: 12px; }
+  .memories-2026-caption { font-size: 0.64rem; }
+
+  /* Page 15 Fireworks & Page 16 Final Surprise */
+  .golden-year { font-size: 2.35rem; letter-spacing: 3px; }
+  .fireworks-quote { font-size: 0.82rem; margin-bottom: 4px; }
+  .fireworks-controls { margin-top: 8px; gap: 5px; }
+  .fireworks-controls .btn-xs, .btn-sm { padding: 5px 10px; font-size: 0.64rem; }
+  .final-heart-emblem { width: 38px; height: 38px; font-size: 1.05rem; margin-bottom: 6px; }
+  .final-line-1 { font-size: 0.78rem; margin-bottom: 6px; }
+  .final-line-2 { font-size: 1.15rem; }
+  .final-divider { margin: 6px auto; }
+  .final-signature { font-size: 1.05rem; margin-bottom: 8px; }
+  .final-actions { gap: 6px; }
+
+  /* Bottom bookmarks bar compact in landscape */
+  .book-bookmarks {
+    bottom: max(5px, env(safe-area-inset-bottom));
+    padding: 3px 5px;
+    gap: 3px;
+    max-width: calc(100vw - 20px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .book-bookmarks::-webkit-scrollbar { display: none; }
+  .bm-tab { padding: 4px 8px; font-size: 0.64rem; }
+  .bm-tab span:not(.bm-num) { display: none; }
+
+  /* Modals fit cleanly in short landscape viewports */
+  .modal { padding: 10px; }
+  .modal-card, .lightbox-card { padding: 14px; max-height: 92dvh; }
+  .lightbox-img-wrap { max-height: 62dvh; }
+  .lightbox-img-wrap img { max-height: 62dvh; }
+  .lightbox-caption { padding: 8px 6px 2px; }
+  .lb-meta h3 { font-size: 1rem; }
+  .lb-meta p { font-size: 0.74rem; }
 }

@@ -874,11 +874,56 @@
     });
   }
 
+  function initRotateButton() {
+    const btn = document.getElementById('rotate-book-btn');
+    const label = document.getElementById('rotate-btn-text');
+    if (!btn) return;
+
+    function syncLabel() {
+      const inLandscape = window.BookController && window.BookController.isLandscapePhone();
+      if (label) label.textContent = inLandscape ? 'Portrait' : 'Landscape';
+      btn.title = inLandscape ? 'Return to portrait view' : 'Switch to landscape 2-page book view';
+      btn.setAttribute('aria-label', btn.title);
+    }
+
+    btn.addEventListener('click', async () => {
+      const inLandscape = window.BookController && window.BookController.isLandscapePhone();
+      try {
+        if (inLandscape) {
+          if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+          if (document.fullscreenElement && document.exitFullscreen) {
+            await document.exitFullscreen().catch(() => {});
+          }
+          showToast('Rotate your phone upright for portrait mode.');
+        } else {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen().catch(() => {});
+          }
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+            showToast('Landscape 2-page book view enabled! 📖');
+          } else {
+            showToast('Rotate your phone sideways for the 2-page book view!');
+          }
+        }
+      } catch {
+        showToast(inLandscape
+          ? 'Rotate your phone upright for portrait mode.'
+          : 'Rotate your phone sideways for the 2-page book view!');
+      }
+    });
+
+    window.addEventListener('resize', syncLabel, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(syncLabel, 240), { passive: true });
+    syncLabel();
+  }
+
   /* ------------------------------------------------------------------------
      Bootstrap
   ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', async () => {
     initCoverOpen();
+    initRotateButton();
     initEnvelope();
     initGalleryInteractions();
     initTemplesGallery();

@@ -55,8 +55,12 @@
 
   const els = {};
 
+  function isLandscapePhone() {
+    return window.matchMedia('(orientation: landscape) and (max-height: 580px)').matches;
+  }
+
   function isMobile() {
-    return window.innerWidth < MOBILE_BREAKPOINT;
+    return window.innerWidth < MOBILE_BREAKPOINT && !isLandscapePhone();
   }
 
   function cacheElements() {
@@ -413,14 +417,25 @@
       }, { passive: true });
     }
 
-    // Handle desktop <-> mobile resize smoothly
+    // Handle desktop <-> mobile portrait <-> mobile landscape transitions smoothly
     let lastMobile = isMobile();
-    window.addEventListener('resize', () => {
+    let orientTimer = null;
+    function handleViewportChange() {
       const nowMobile = isMobile();
       if (nowMobile !== lastMobile) {
         lastMobile = nowMobile;
         if (state.isOpen) syncActivePages();
+      } else if (state.isOpen) {
+        updateChrome();
       }
+    }
+    window.addEventListener('resize', handleViewportChange, { passive: true });
+    window.addEventListener('orientationchange', () => {
+      if (orientTimer) clearTimeout(orientTimer);
+      orientTimer = setTimeout(() => {
+        handleViewportChange();
+        window.dispatchEvent(new Event('resize'));
+      }, 220);
     }, { passive: true });
   }
 
@@ -438,6 +453,7 @@
     goToSpread,
     goToPage,
     isMobile,
+    isLandscapePhone,
     getState: () => ({ ...state })
   };
 })(window);
