@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever With You ❤️ – A New Beginning 2027</title>
+  <meta name="description" content="A cinematic, interactive 3D New Year 2027 romantic storybook crafted with love." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/animations.css" />
+</head>
+<body class="book-mode">
+
+  <!-- Ambient Background Layers -->
+  <canvas id="three-bg" aria-hidden="true"></canvas>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <canvas id="global-burst-canvas" aria-hidden="true"></canvas>
+  <div class="cosmos-vignette" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       TOP HEADER BAR (Subtle Floating Controls)
+  ========================================================== -->
+  <header id="site-nav" class="site-nav" aria-label="Storybook controls">
+    <button id="close-book-btn" class="nav-brand nav-brand-btn" type="button" title="Return to Book Cover">
+      <i class="fa-solid fa-book-open-reader nav-brand-heart"></i>
+      <span>Forever <em>2027</em></span>
+    </button>
+
+    <div class="chapter-indicator" id="chapter-indicator" aria-live="polite">
+      Cover &bull; A New Beginning
+    </div>
+
+    <div class="nav-actions">
+      <button id="open-settings-btn" class="icon-pill" type="button" title="Personalize this surprise" aria-label="Personalize">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span class="pill-text">Customize</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3D HARDCOVER STORYBOOK STAGE
+  ========================================================== -->
+  <main class="book-stage" id="book-stage">
+
+    <!-- CLOSED BOOK FRONT COVER (Intro Screen) -->
+    <div id="book-cover-view" class="book-cover-view" role="dialog" aria-label="Book cover introduction">
+      <div class="closed-book" id="closed-book">
+        <div class="book-edge-pages" aria-hidden="true"></div>
+        <div class="book-edge-bottom" aria-hidden="true"></div>
+
+        <div class="book-cover-front" id="book-cover-front">
+          <div class="cover-spine-rib" aria-hidden="true"></div>
+          <div class="cover-ornament-frame" aria-hidden="true">
+            <span class="cover-corner tl"></span>
+            <span class="cover-corner tr"></span>
+            <span class="cover-corner bl"></span>
+            <span class="cover-corner br"></span>
+          </div>
+
+          <div class="cover-content">
+            <div class="cover-eyebrow">A Midnight Keepsake &bull; 2027</div>
+
+            <div class="intro-heart-wrap" aria-hidden="true">
+              <div class="heart-ring ring-1"></div>
+              <div class="heart-ring ring-2"></div>
+              <div class="heart-ring ring-3"></div>
+              <div class="intro-heart">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+            </div>
+
+            <h1 class="cover-book-title">Forever With You</h1>
+            <p class="cover-book-subtitle" id="intro-text">Something Special Is Waiting For You...</p>
+            <p class="cover-recipient">Written with love for <span class="js-recipient-name">My Future Wife</span></p>
+
+            <button id="open-surprise-btn" class="btn-romantic btn-intro" type="button">
+              <span class="btn-glow"></span>
+              <span class="btn-label" id="intro-btn-label">Open Your Surprise ❤️</span>
+            </button>
+
+            <p class="intro-hint">
+              <i class="fa-solid fa-book-open"></i> Turn pages with arrows, swipe, or click corners
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPEN 3D BOOK (8 Two-Page Spreads = 16 Sections) -->
+    <div id="open-book-shell" class="open-book-shell hidden" aria-label="Open romantic storybook">
+      <!-- Previous Spread Arrow -->
+      <button id="book-prev-btn" class="page-arrow prev" type="button" aria-label="Previous pages" title="Previous pages">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <div class="book-frame" id="book-frame">
+        <!-- Decorative hardcover base + stacked paper edges -->
+        <div class="book-hardcover-back" aria-hidden="true"></div>
+        <div class="book-stack-left" aria-hidden="true"></div>
+        <div class="book-stack-right" aria-hidden="true"></div>
+        <div class="book-spine-shadow" aria-hidden="true"></div>
+
+        <!-- Book Spread Container -->
+        <div class="book-spread-viewport" id="book-spread-viewport">
+
+          <!-- ===================================================
+               SPREAD 0: PAGES 1 & 2 — HERO & COUNTDOWN
+          ==================================================== -->
+          <div class="book-spread active" data-spread="0" data-label="Pages 1–2 • New Year 2027 & Countdown">
+
+            <!-- PAGE 1 (LEFT): ROMANTIC HERO SECTION -->
+            <section class="book-page page-left page-hero" data-page="1" id="hero">
+              <div class="page-bg" style="background-image: url('/images/hero-cosmic-heart.jpg');"></div>
+              <div class="page-overlay hero-page-overlay"></div>
+              <canvas id="hero-hearts-canvas" class="section-canvas" aria-hidden="true"></canvas>
+
+              <div class="page-inner centered-page">
+                <div class="page-tag">
+                  <i class="fa-solid fa-sparkles"></i> Chapter I &bull; A New Beginning
+                </div>
+
+                <h1 id="hero-title" class="hero-title">Happy New Year 2027, My Love ❤️</h1>
+                <p id="hero-subtitle" class="hero-subtitle">Another year, another chapter, and another million reasons to love you.</p>
+
+                <div class="hero-dedication">
+                  <span class="dedication-line"></span>
+                  <span>For <strong class="js-recipient-name">My Future Wife</strong></span>
+                  <span class="dedication-line"></span>
+                </div>
+
+                <button type="button" class="btn-glass btn-sm page-jump-btn" data-goto-spread="1">
+                  <i class="fa-regular fa-envelope-open"></i> Turn to My Letter
+                </button>
+              </div>
+
+              <span class="page-number left-num">I &bull; 1</span>
+            </section>
+
+            <!-- PAGE 2 (RIGHT): NEW YEAR 2027 COUNTDOWN -->
+            <section class="book-page page-right page-countdown" data-page="2" id="countdown">
+              <div class="page-bg" style="background-image: url('/images/fireworks-2027.jpg');"></div>
+              <div class="page-overlay countdown-page-overlay"></div>
+
+              <div class="page-inner centered-page">
+                <div class="page-tag">
+                  <i class="fa-solid fa-hourglass-half"></i> Chapter II &bull; Counting Every Heartbeat
+                </div>
+
+                <h2 class="page-title">Until Midnight, <span class="text-gold">2027</span></h2>
+                <p class="page-subtitle">Every ticking second brings us closer to our brand new year together.</p>
+
+                <div id="countdown-grid" class="countdown-grid">
+                  <div class="countdown-card glass-card">
+                    <div class="cd-glow"></div>
+                    <span id="cd-days" class="cd-number">00</span>
+                    <span class="cd-label">Days</span>
+                  </div>
+                  <div class="countdown-card glass-card">
+                    <div class="cd-glow"></div>
+                    <span id="cd-hours" class="cd-number">00</span>
+                    <span class="cd-label">Hours</span>
+                  </div>
+                  <div class="countdown-card glass-card">
+                    <div class="cd-glow"></div>
+                    <span id="cd-minutes" class="cd-number">00</span>
+                    <span class="cd-label">Minutes</span>
+                  </div>
+                  <div class="countdown-card glass-card cd-seconds-card">
+                    <svg class="cd-ring" viewBox="0 0 120 120" aria-hidden="true">
+                      <circle class="cd-ring-bg" cx="60" cy="60" r="54"></circle>
+                      <circle id="cd-sec-ring" class="cd-ring-progress" cx="60" cy="60" r="54"></circle>
+                    </svg>
+                    <div class="cd-glow"></div>
+                    <span id="cd-seconds" class="cd-number">00</span>
+                    <span class="cd-label">Seconds</span>
+                  </div>
+                </div>
+
+                <!-- Zero-State Fireworks Celebration Banner -->
+                <div id="countdown-celebration" class="celebration-banner glass-card hidden">
+                  <div class="celebration-year">2027</div>
+                  <h3>Happy New Year 2027, <span class="js-recipient-name">My Future Wife</span>! ❤️</h3>
+                  <p>The midnight moment is here — let every firework celebrate our love.</p>
+                  <button id="exit-preview-btn" class="btn-glass btn-sm hidden" type="button">
+                    <i class="fa-solid fa-rotate-left"></i> Back to Live Countdown
+                  </button>
+                </div>
+
+                <div class="countdown-footer">
+                  <span id="countdown-target-label" class="target-pill">
+                    <i class="fa-regular fa-calendar-check"></i> Target: January 1, 2027
+                  </span>
+                  <button id="preview-celebration-btn" class="btn-romantic btn-sm" type="button">
+                    <span class="btn-glow"></span>
+                    <span class="btn-label"><i class="fa-solid fa-wand-sparkles"></i> Preview 2027 Fireworks</span>
+                  </button>
+                </div>
+              </div>
+
+              <span class="page-number right-num">2 &bull; II</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 1: PAGES 3 & 4 — ENVELOPE & LOVE LETTER
+          ==================================================== -->
+          <div class="book-spread" data-spread="1" data-label="Pages 3–4 • Personal Love Letter">
+
+            <!-- PAGE 3 (LEFT): INTERACTIVE WAX-SEALED ENVELOPE -->
+            <section class="book-page page-left page-envelope" data-page="3" id="envelope-page">
+              <div class="page-bg envelope-page-bg" style="background-image: url('/images/glowing-envelope.jpg');"></div>
+              <div class="page-overlay envelope-page-overlay"></div>
+
+              <div class="page-inner centered-page">
+                <div class="page-tag">
+                  <i class="fa-solid fa-feather-pointed"></i> Chapter III &bull; Sealed With Love
+                </div>
+
+                <h2 class="page-title">A Letter For <span class="text-rose">You</span></h2>
+                <p class="page-subtitle">Break the rose-gold seal to unfold my New Year promise on the facing page.</p>
+
+                <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="Open love letter envelope">
+                  <div class="envelope-glow-aura" aria-hidden="true"></div>
+                  <div class="envelope-body">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-letter-peek">
+                      <span class="peek-script">For You, Always...</span>
+                      <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <div class="envelope-front-left"></div>
+                    <div class="envelope-front-right"></div>
+                    <div class="envelope-front-bottom"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal" aria-hidden="true">
+                      <i class="fa-solid fa-heart"></i>
+                    </div>
+                  </div>
+                  <div class="envelope-caption">
+                    <span id="envelope-hint-text"><i class="fa-solid fa-hand-pointer"></i> Tap the seal to reveal my letter</span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="page-number left-num">III &bull; 3</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 4 (RIGHT): HANDWRITTEN LOVE LETTER (PARCHMENT PAGE) -->
+            <section class="book-page page-right page-parchment" data-page="4" id="love-letter">
+              <div class="parchment-corner top-left" aria-hidden="true"></div>
+              <div class="parchment-corner top-right" aria-hidden="true"></div>
+              <div class="parchment-corner bottom-left" aria-hidden="true"></div>
+              <div class="parchment-corner bottom-right" aria-hidden="true"></div>
+
+              <div class="page-inner letter-page-inner">
+                <div class="letter-top-ornament">
+                  <span></span>
+                  <i class="fa-solid fa-heart"></i>
+                  <span></span>
+                </div>
+                <div class="letter-date">New Year's Eve &bull; Stepping Into 2027</div>
+
+                <!-- Placeholder before seal is broken -->
+                <div id="letter-locked-state" class="letter-locked-state">
+                  <i class="fa-solid fa-lock"></i>
+                  <p>Tap the wax-sealed envelope on Page 3 to unfold this handwritten letter.</p>
+                  <button id="quick-open-letter-btn" class="btn-letter" type="button">
+                    <i class="fa-regular fa-envelope-open"></i> Break Seal &amp; Read
+                  </button>
+                </div>
+
+                <!-- Revealed Handwritten Message -->
+                <article id="letter-paper" class="letter-scroll-area hidden" aria-live="polite">
+                  <div id="letter-typed-content" class="letter-typed-content"></div>
+                </article>
+
+                <div id="letter-actions" class="letter-actions hidden">
+                  <button id="letter-skip-btn" class="btn-letter" type="button">
+                    <i class="fa-solid fa-forward"></i> Show Full
+                  </button>
+                  <button id="letter-replay-btn" class="btn-letter" type="button">
+                    <i class="fa-solid fa-rotate-right"></i> Replay
+                  </button>
+                  <button id="letter-close-btn" class="btn-letter" type="button">
+                    <i class="fa-regular fa-envelope"></i> Seal Again
+                  </button>
+                </div>
+              </div>
+
+              <span class="page-number right-num parchment-num">4 &bull; IV</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 2: PAGES 5 & 6 — TEMPLES 2026 & FIRST FESTIVAL
+          ==================================================== -->
+          <div class="book-spread" data-spread="2" data-label="Pages 5–6 • Temples 2026 & First Festival">
+
+            <!-- PAGE 5 (LEFT): TEMPLES 2026 -->
+            <section class="book-page page-left page-temples" data-page="5" id="temples-2026">
+              <div class="page-overlay temples-page-overlay"></div>
+
+              <div class="page-inner temples-page-inner">
+                <div class="temples-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-gopuram"></i> Chapter V &bull; Blessed Moments
+                  </div>
+                  <h2 class="page-title temples-title">Temples <span class="text-gold">2026</span></h2>
+                </div>
+
+                <div class="temples-grid" id="temples-grid" aria-label="Temples 2026 photo gallery">
+                  <article class="temple-card" data-temple-idx="0" tabindex="0" role="button" aria-label="View Temple photo 1">
+                    <img src="/images/temples/temple-1.jpg" alt="Temples 2026 – Photo 1" class="temple-pos-1" loading="lazy" />
+                    <span class="temple-order-badge">01</span>
+                    <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                  </article>
+
+                  <article class="temple-card" data-temple-idx="1" tabindex="0" role="button" aria-label="View Temple photo 2">
+                    <img src="/images/temples/temple-2.jpg" alt="Temples 2026 – Photo 2" class="temple-pos-2" loading="lazy" />
+                    <span class="temple-order-badge">02</span>
+                    <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                  </article>
+
+                  <article class="temple-card" data-temple-idx="2" tabindex="0" role="button" aria-label="View Temple photo 3">
+                    <img src="/images/temples/temple-3.jpg" alt="Temples 2026 – Photo 3" class="temple-pos-3" loading="lazy" />
+                    <span class="temple-order-badge">03</span>
+                    <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                  </article>
+
+                  <article class="temple-card" data-temple-idx="3" tabindex="0" role="button" aria-label="View Temple photo 4">
+                    <img src="/images/temples/temple-4.jpg" alt="Temples 2026 – Photo 4" class="temple-pos-4" loading="lazy" />
+                    <span class="temple-order-badge">04</span>
+                    <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                  </article>
+                </div>
+              </div>
+
+              <span class="page-number left-num">V &bull; 5</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 6 (RIGHT): FIRST FESTIVAL -->
+            <section class="book-page page-right page-festival" data-page="6" id="first-festival">
+              <div class="page-overlay festival-page-overlay"></div>
+
+              <div class="page-inner festival-page-inner">
+                <div class="festival-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-star"></i> Chapter VI &bull; Festive Glow
+                  </div>
+                  <h2 class="page-title festival-title">First <span class="text-rose">Festival</span></h2>
+                </div>
+
+                <div class="festival-pair-grid" id="festival-grid" aria-label="First Festival side by side photos">
+                  <article class="festival-card" data-festival-idx="0" tabindex="0" role="button" aria-label="View First Festival photo 1">
+                    <img src="/images/festival/festival-1.jpg" alt="First Festival – Photo 1" class="festival-pos-1" loading="lazy" />
+                    <span class="temple-order-badge">01</span>
+                    <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                  </article>
+
+                  <article class="festival-card" data-festival-idx="1" tabindex="0" role="button" aria-label="View First Festival photo 2">
+                    <img src="/images/festival/festival-2.jpg" alt="First Festival – Photo 2" class="festival-pos-2" loading="lazy" />
+                    <span class="temple-order-badge">02</span>
+                    <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                  </article>
+                </div>
+              </div>
+
+              <span class="page-number right-num">6 &bull; VI</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 3: PAGES 7 & 8 — MEMORIES OF 2026 & BIRTHDAY 2026
+          ==================================================== -->
+          <div class="book-spread" data-spread="3" data-label="Pages 7–8 • Memories & Birthday 2026">
+
+            <!-- PAGE 7 (LEFT): MEMORIES OF 2026 -->
+            <section class="book-page page-left page-memories-2026" data-page="7" id="memories-2026">
+              <div class="page-overlay memories-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-camera-retro"></i> Chapter VII &bull; Sweetest Moments
+                  </div>
+                  <h2 class="page-title memories-2026-title">Memories of <span class="text-gold">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame" id="memories-2026-card" data-mem2026-idx="0" tabindex="0" role="button" aria-label="View Memories of 2026 photo">
+                  <img src="/images/memories-2026/memory-1.jpg" alt="Memories of 2026" class="memories-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">Every twirl, every laugh, every moment together.</p>
+              </div>
+
+              <span class="page-number left-num">VII &bull; 7</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 8 (RIGHT): BIRTHDAY 2026 -->
+            <section class="book-page page-right page-birthday-2026" data-page="8" id="birthday-2026">
+              <div class="page-overlay birthday-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-cake-candles"></i> Chapter VIII &bull; Special Day
+                  </div>
+                  <h2 class="page-title memories-2026-title">Birthday <span class="text-rose">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame birthday-2026-frame" id="birthday-2026-card" data-bday2026-idx="0" tabindex="0" role="button" aria-label="View Birthday 2026 photo">
+                  <img src="/images/birthday-2026/birthday-1.jpg" alt="Birthday 2026" class="memories-2026-img birthday-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">Wishing you endless smiles and magic.</p>
+              </div>
+
+              <span class="page-number right-num">8 &bull; VIII</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 4: PAGES 9 & 10 — MEMORY 2026 & CUTE 2026
+          ==================================================== -->
+          <div class="book-spread" data-spread="4" data-label="Pages 9–10 • Memory & Cute 2026">
+
+            <!-- PAGE 9 (LEFT): MEMORY 2026 -->
+            <section class="book-page page-left page-memory-2026" data-page="9" id="memory-2026">
+              <div class="page-overlay memory-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-heart"></i> Chapter IX &bull; Little Moments
+                  </div>
+                  <h2 class="page-title memories-2026-title">Memory <span class="text-gold">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame memory-2026-frame" id="memory-2026-card" data-singlemem2026-idx="0" tabindex="0" role="button" aria-label="View Memory 2026 photo">
+                  <img src="/images/memory-2026/memory-1.jpg" alt="Memory 2026" class="memories-2026-img memory-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">Drawn with love, held close forever.</p>
+              </div>
+
+              <span class="page-number left-num">IX &bull; 9</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 10 (RIGHT): CUTE 2026 -->
+            <section class="book-page page-right page-cute-2026" data-page="10" id="cute-2026">
+              <div class="page-overlay cute-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-sparkles"></i> Chapter X &bull; Pure Grace
+                  </div>
+                  <h2 class="page-title memories-2026-title">Cute <span class="text-rose">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame birthday-2026-frame" id="cute-2026-card" data-cute2026-idx="0" tabindex="0" role="button" aria-label="View Cute 2026 photo">
+                  <img src="/images/cute-2026/cute-1.jpg" alt="Cute 2026" class="memories-2026-img cute-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">One smile that brightens my entire world.</p>
+              </div>
+
+              <span class="page-number right-num">10 &bull; X</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 5: PAGES 11 & 12 — WITH LOVE & HAILAND TRIP 2026
+          ==================================================== -->
+          <div class="book-spread" data-spread="5" data-label="Pages 11–12 • With love & Hailand Trip 2026">
+
+            <!-- PAGE 11 (LEFT): WITH LOVE 2026 -->
+            <section class="book-page page-left page-with-love-2026" data-page="11" id="with-love-2026">
+              <div class="page-overlay with-love-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-heart"></i> Chapter XI &bull; Always Together
+                  </div>
+                  <h2 class="page-title memories-2026-title">With love <span class="text-gold">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame with-love-2026-frame" id="with-love-2026-card" data-withlove2026-idx="0" tabindex="0" role="button" aria-label="View With love 2026 photo">
+                  <img src="/images/with-love-2026/love-1.jpg" alt="With love 2026" class="memories-2026-img with-love-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">A pinky promise to hold onto forever.</p>
+              </div>
+
+              <span class="page-number left-num">XI &bull; 11</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 12 (RIGHT): HAILAND TRIP 2026 -->
+            <section class="book-page page-right page-hailand-2026" data-page="12" id="hailand-trip-2026">
+              <div class="page-overlay hailand-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-compass"></i> Chapter XII &bull; Our Adventure
+                  </div>
+                  <h2 class="page-title memories-2026-title">Hailand Trip <span class="text-rose">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame birthday-2026-frame" id="hailand-2026-card" data-hailand2026-idx="0" tabindex="0" role="button" aria-label="View Hailand Trip 2026 photo">
+                  <img src="/images/hailand-trip-2026/trip-1.jpg" alt="Hailand Trip 2026" class="memories-2026-img hailand-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">Every road is sweeter with you beside me.</p>
+              </div>
+
+              <span class="page-number right-num">12 &bull; XII</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 6: PAGES 13 & 14 — PARK & HAPPY MEMORIES OF 2026
+          ==================================================== -->
+          <div class="book-spread" data-spread="6" data-label="Pages 13–14 • Park & Happy Memories 2026">
+
+            <!-- PAGE 13 (LEFT): PARK 2026 -->
+            <section class="book-page page-left page-park-2026" data-page="13" id="park-2026">
+              <div class="page-overlay park-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-tree"></i> Chapter XIII &bull; Quiet Moments
+                  </div>
+                  <h2 class="page-title memories-2026-title">Park <span class="text-gold">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame park-2026-frame" id="park-2026-card" data-park2026-idx="0" tabindex="0" role="button" aria-label="View Park 2026 photo">
+                  <img src="/images/park-2026/park-1.jpg" alt="Park 2026" class="memories-2026-img park-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">Lost in each other's eyes under the trees.</p>
+              </div>
+
+              <span class="page-number left-num">XIII &bull; 13</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 14 (RIGHT): HAPPY MEMORIES OF 2026 -->
+            <section class="book-page page-right page-happy-memories-2026" data-page="14" id="happy-memories-2026">
+              <div class="page-overlay happy-memories-2026-overlay"></div>
+
+              <div class="page-inner memories-2026-inner">
+                <div class="memories-2026-header">
+                  <div class="page-tag compact-tag">
+                    <i class="fa-solid fa-heart"></i> Chapter XIV &bull; Pure Joy
+                  </div>
+                  <h2 class="page-title memories-2026-title happy-memories-title">Happy Memories of <span class="text-rose">2026</span></h2>
+                </div>
+
+                <figure class="memories-2026-frame birthday-2026-frame happy-memories-frame" id="happy-memories-2026-card" data-happymem2026-idx="0" tabindex="0" role="button" aria-label="View Happy Memories of 2026 photo">
+                  <img src="/images/happy-memories-2026/happy-1.jpg" alt="Happy Memories of 2026" class="memories-2026-img happy-memories-2026-img" loading="lazy" />
+                  <span class="temple-zoom-icon"><i class="fa-solid fa-expand"></i></span>
+                </figure>
+
+                <p class="memories-2026-caption">Side by side, laughing through every moment.</p>
+              </div>
+
+              <span class="page-number right-num">14 &bull; XIV</span>
+              <button class="page-corner-curl right-curl" type="button" data-flip="next" aria-label="Turn to next spread"></button>
+            </section>
+          </div>
+
+          <!-- ===================================================
+               SPREAD 7: PAGES 15 & 16 — FIREWORKS & FINAL SURPRISE
+          ==================================================== -->
+          <div class="book-spread" data-spread="7" data-label="Pages 15–16 • Celebration & Forever">
+
+            <!-- PAGE 15 (LEFT): INTERACTIVE FIREWORKS CELEBRATION -->
+            <section class="book-page page-left page-fireworks" data-page="15" id="fireworks">
+              <div class="page-bg fireworks-page-bg" style="background-image: url('/images/fireworks-2027.jpg');"></div>
+              <div class="page-overlay fireworks-page-overlay"></div>
+              <canvas id="fireworks-canvas" class="fireworks-canvas" aria-label="Interactive fireworks sky"></canvas>
+
+              <div class="page-inner centered-page fireworks-page-inner">
+                <div class="page-tag compact-tag">
+                  <i class="fa-solid fa-fire"></i> Chapter XV &bull; Click The Sky
+                </div>
+
+                <div class="golden-year-wrap" aria-label="2027">
+                  <span class="golden-year">2027</span>
+                </div>
+
+                <h2 id="fireworks-quote" class="fireworks-quote">365 New Days, 365 New Chances to Love You More.</h2>
+                <p class="page-subtitle compact-sub">Tap anywhere on this page for golden bursts &amp; heart fireworks.</p>
+
+                <div class="fireworks-controls">
+                  <button id="fw-finale-btn" class="btn-romantic btn-xs" type="button">
+                    <span class="btn-glow"></span>
+                    <span class="btn-label"><i class="fa-solid fa-sparkles"></i> Grand Finale</span>
+                  </button>
+                  <button id="fw-heart-btn" class="btn-glass btn-xs" type="button">
+                    <i class="fa-solid fa-heart"></i> Heart Burst
+                  </button>
+                  <button id="fw-auto-btn" class="btn-glass btn-xs" type="button" aria-pressed="true">
+                    <i class="fa-solid fa-play"></i> <span>Auto: ON</span>
+                  </button>
+                  <button id="fw-clear-btn" class="btn-glass btn-xs" type="button">
+                    <i class="fa-solid fa-broom"></i> Clear
+                  </button>
+                </div>
+              </div>
+
+              <span class="page-number left-num">XV &bull; 15</span>
+              <button class="page-corner-curl left-curl" type="button" data-flip="prev" aria-label="Turn to previous spread"></button>
+            </section>
+
+            <!-- PAGE 16 (RIGHT): FINAL SURPRISE -->
+            <section class="book-page page-right page-final" data-page="16" id="final-surprise">
+              <div class="page-bg" style="background-image: url('/images/proposal-fireworks.jpg'); background-position: center bottom;"></div>
+              <div class="page-bg final-blend-layer" style="background-image: url('/images/heart-moon-walk.jpg');"></div>
+              <div class="page-overlay final-page-overlay"></div>
+
+              <div class="page-inner centered-page">
+                <div class="final-heart-emblem">
+                  <i class="fa-solid fa-heart"></i>
+                </div>
+
+                <div class="page-tag compact-tag">
+                  <i class="fa-solid fa-infinity"></i> Chapter XVI &bull; Forever &amp; Always
+                </div>
+
+                <p id="final-line-1" class="final-line-1">
+                  Whatever the year brings, I want every tomorrow to begin with you.
+                </p>
+
+                <h2 id="final-line-2" class="final-line-2">
+                  Happy New Year, My Future Wife ❤️
+                </h2>
+
+                <div class="final-divider">
+                  <span></span>
+                  <i class="fa-solid fa-infinity"></i>
+                  <span></span>
+                </div>
+
+                <p id="final-signature" class="final-signature">
+                  Forever &amp; Always – Yours.
+                </p>
+
+                <div class="final-actions">
+                  <button id="shower-love-btn" class="btn-romantic btn-sm" type="button">
+                    <span class="btn-glow"></span>
+                    <span class="btn-label">Send A Shower Of Love ❤️</span>
+                  </button>
+                  <button id="replay-experience-btn" class="btn-glass btn-sm" type="button">
+                    <i class="fa-solid fa-book"></i> Close &amp; Replay Book
+                  </button>
+                </div>
+              </div>
+
+              <span class="page-number right-num">16 &bull; The End (Forever)</span>
+            </section>
+          </div>
+
+          <!-- Dynamic 3D Turning Page Sheet Overlay -->
+          <div id="turning-sheet" class="turning-sheet hidden" aria-hidden="true">
+            <div class="turning-face turning-front" id="turning-front"></div>
+            <div class="turning-face turning-back" id="turning-back"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Next Spread Arrow -->
+      <button id="book-next-btn" class="page-arrow next" type="button" aria-label="Next pages" title="Next pages">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- BOTTOM CHAPTER BOOKMARK BAR -->
+    <nav id="book-bookmarks" class="book-bookmarks glass-card hidden" aria-label="Book chapters">
+      <button class="bm-tab" data-goto-spread="cover" type="button">
+        <i class="fa-solid fa-book"></i><span>Cover</span>
+      </button>
+      <button class="bm-tab active" data-goto-spread="0" type="button">
+        <span class="bm-num">1–2</span><span>Hero &amp; Countdown</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="1" type="button">
+        <span class="bm-num">3–4</span><span>Love Letter</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="2" type="button">
+        <span class="bm-num">5–6</span><span>Temples &amp; Festival</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="3" type="button">
+        <span class="bm-num">7–8</span><span>Memories &amp; Birthday</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="4" type="button">
+        <span class="bm-num">9–10</span><span>Memory &amp; Cute</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="5" type="button">
+        <span class="bm-num">11–12</span><span>Love &amp; Trip</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="6" type="button">
+        <span class="bm-num">13–14</span><span>Park &amp; Happy Memories</span>
+      </button>
+      <button class="bm-tab" data-goto-spread="7" type="button">
+        <span class="bm-num">15–16</span><span>Fireworks &amp; Forever</span>
+      </button>
+    </nav>
+
+  </main>
+
+  <!-- =========================================================
+       LIGHTBOX MODAL (MEMORY VIEWER)
+  ========================================================== -->
+  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <div class="modal-backdrop" data-close="lightbox-modal"></div>
+    <div class="lightbox-card glass-card">
+      <button class="modal-close" data-close="lightbox-modal" type="button" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <button id="lb-prev" class="lightbox-nav prev" type="button" aria-label="Previous photo">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      <button id="lb-next" class="lightbox-nav next" type="button" aria-label="Next photo">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="lightbox-img-wrap">
+        <img id="lb-img" src="" alt="" />
+      </div>
+      <div class="lightbox-caption">
+        <div class="lb-meta">
+          <span id="lb-date" class="lb-date"></span>
+          <h3 id="lb-title"></h3>
+          <p id="lb-text"></p>
+        </div>
+        <button id="lb-delete-btn" class="btn-danger-ghost hidden" type="button" title="Delete uploaded photo">
+          <i class="fa-solid fa-trash"></i> Remove
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       UPLOAD PHOTO MODAL
+  ========================================================== -->
+  <div id="upload-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Add personal photo">
+    <div class="modal-backdrop" data-close="upload-modal"></div>
+    <div class="modal-card glass-card">
+      <button class="modal-close" data-close="upload-modal" type="button" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="modal-title"><i class="fa-solid fa-heart-circle-plus"></i> Add A Personal Memory</h3>
+      <p class="modal-subtitle">Upload a favorite photograph to keep forever in our album.</p>
+
+      <form id="upload-photo-form" class="modal-form">
+        <label class="dropzone" id="photo-dropzone" for="photo-file-input">
+          <input id="photo-file-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required />
+          <div id="dropzone-placeholder" class="dropzone-inner">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>Click to choose or drag a photo here</span>
+            <small>JPG, PNG, WEBP, or GIF (max 12 MB)</small>
+          </div>
+          <img id="upload-preview-img" class="upload-preview hidden" alt="Selected preview" />
+        </label>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="photo-title-input">Title</label>
+            <input id="photo-title-input" name="title" type="text" maxlength="80" placeholder="e.g. Our Sunset Walk" required />
+          </div>
+          <div class="form-field">
+            <label for="photo-date-input">Date / Moment</label>
+            <input id="photo-date-input" name="date" type="text" maxlength="40" placeholder="e.g. December 2026" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="photo-caption-input">Romantic Caption</label>
+          <textarea id="photo-caption-input" name="caption" rows="3" maxlength="260" placeholder="Write a short memory or love note..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-romantic btn-full" id="upload-submit-btn">
+          <span class="btn-glow"></span>
+          <span class="btn-label"><i class="fa-solid fa-upload"></i> Save To Our Album</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PERSONALIZE / CUSTOMIZE MODAL
+  ========================================================== -->
+  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Personalize surprise">
+    <div class="modal-backdrop" data-close="settings-modal"></div>
+    <div class="modal-card modal-card-wide glass-card">
+      <button class="modal-close" data-close="settings-modal" type="button" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="modal-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Personalize Your Storybook</h3>
+      <p class="modal-subtitle">Every change saves immediately to your local configuration file.</p>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-tab="tab-details" type="button">Details &amp; Letter</button>
+        <button class="modal-tab" data-tab="tab-music" type="button">Effects</button>
+      </div>
+
+      <form id="settings-form" class="modal-form tab-panel active" data-panel="tab-details">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="cfg-recipient">Recipient's Name</label>
+            <input id="cfg-recipient" type="text" maxlength="80" placeholder="e.g. Aisha / My Future Wife" />
+          </div>
+          <div class="form-field">
+            <label for="cfg-sender">Your Sign-off Name</label>
+            <input id="cfg-sender" type="text" maxlength="80" placeholder="e.g. Forever Yours" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cfg-target-date">Countdown Date &amp; Time</label>
+          <input id="cfg-target-date" type="datetime-local" />
+        </div>
+
+        <div class="form-field">
+          <label for="cfg-hero-title">Hero Heading</label>
+          <input id="cfg-hero-title" type="text" maxlength="160" />
+        </div>
+
+        <div class="form-field">
+          <label for="cfg-love-letter">Personal Love Letter</label>
+          <textarea id="cfg-love-letter" rows="7" maxlength="5000"></textarea>
+        </div>
+
+        <button type="submit" class="btn-romantic btn-full">
+          <span class="btn-glow"></span>
+          <span class="btn-label"><i class="fa-solid fa-floppy-disk"></i> Save Personalization</span>
+        </button>
+      </form>
+
+      <div class="tab-panel" data-panel="tab-music">
+        <div class="perf-toggle-box">
+          <div>
+            <strong>Gentle Performance Mode</strong>
+            <p>Reduces background particles &amp; disables 3D WebGL starfield for battery-saving or older devices.</p>
+          </div>
+          <label class="switch">
+            <input id="gentle-mode-toggle" type="checkbox" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- App Modules -->
+  <script src="/js/effects.js"></script>
+  <script src="/js/countdown.js"></script>
+  <script src="/js/book.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "projectTitle": "Forever With You ❤️ – A New Beginning 2027",
+  "recipientName": "My Future Wife",
+  "senderName": "Forever Yours",
+  "targetDate": "2027-01-01T00:00:00",
+  "introText": "Something Special Is Waiting For You...",
+  "introButtonText": "Open Your Surprise ❤️",
+  "heroTitle": "Happy New Year 2027, My Love ❤️",
+  "heroSubtitle": "Another year, another chapter, and another million reasons to love you.",
+  "loveLetterHeading": "My Dearest Future Wife,",
+  "loveLetter": "My Dearest Future Wife,\n\nAs we step into another beautiful year, I want you to know that you are one of the most precious parts of my life.\n\nI don't know what every tomorrow holds, but I know one thing: I want to keep choosing you, supporting you, understanding you, and loving you through every chapter of life.\n\nMay this New Year bring us endless happiness, beautiful memories, stronger love, and the future we dream about together.\n\nYou are not just part of my present; you are the person I dream of sharing my future with.\n\nHappy New Year, My Love! ❤️\n\nForever Yours.",
+  "promises": [
+    {
+      "id": "p1",
+      "icon": "fa-solid fa-hand-holding-heart",
+      "title": "I promise to stand beside you.",
+      "detail": "Through every quiet evening and every storm, my hand will always find yours."
+    },
+    {
+      "id": "p2",
+      "icon": "fa-solid fa-heart-pulse",
+      "title": "I promise to respect and understand you.",
+      "detail": "Listening with patience, valuing your heart, and cherishing every piece of who you are."
+    },
+    {
+      "id": "p3",
+      "icon": "fa-solid fa-champagne-glasses",
+      "title": "I promise to celebrate your happiness.",
+      "detail": "Cheering loudest for every smile, every triumph, and every little joy life brings you."
+    },
+    {
+      "id": "p4",
+      "icon": "fa-solid fa-star",
+      "title": "I promise to support your dreams.",
+      "detail": "Encouraging your ambitions and walking alongside you until every dream becomes reality."
+    },
+    {
+      "id": "p5",
+      "icon": "fa-solid fa-infinity",
+      "title": "I promise to choose you every single day.",
+      "detail": "In every season, every year, and every tomorrow — my heart chooses you again and again."
+    }
+  ],
+  "fireworksQuote": "365 New Days, 365 New Chances to Love You More.",
+  "finalLine1": "Whatever the year brings, I want every tomorrow to begin with you.",
+  "finalLine2": "Happy New Year, My Future Wife ❤️",
+  "finalSignature": "Forever & Always – Yours.",
+  "gallery": [
+    {
+      "id": "mem-1",
+      "src": "/images/hero-cosmic-heart.jpg",
+      "title": "Written In The Stars",
+      "caption": "Every universe, every lifetime — my heart would still find its way to you.",
+      "date": "Our Beginning",
+      "isDefault": true
+    },
+    {
+      "id": "mem-2",
+      "src": "/images/proposal-fireworks.jpg",
+      "title": "Under The Midnight Sky",
+      "caption": "With fireworks above us and forever waiting in front of us.",
+      "date": "The Promise",
+      "isDefault": true
+    },
+    {
+      "id": "mem-3",
+      "src": "/images/rose-garden-heart.jpg",
+      "title": "A Heart Full Of Roses",
+      "caption": "You brought softness, light, and magic into every corner of my world.",
+      "date": "Pure Magic",
+      "isDefault": true
+    },
+    {
+      "id": "mem-4",
+      "src": "/images/heart-moon-walk.jpg",
+      "title": "Hand In Hand Into 2027",
+      "caption": "Every step feels like home when I am walking right beside you.",
+      "date": "Always Together",
+      "isDefault": true
+    },
+    {
+      "id": "mem-5",
+      "src": "/images/glowing-envelope.jpg",
+      "title": "Words Sealed With Love",
+      "caption": "A thousand love letters could never capture all that you mean to me.",
+      "date": "From My Heart",
+      "isDefault": true
+    },
+    {
+      "id": "mem-6",
+      "src": "/images/fireworks-2027.jpg",
+      "title": "A New Beginning — 2027",
+      "caption": "Here is to 365 glowing days of laughter, love, and building our forever.",
+      "date": "January 1, 2027",
+      "isDefault": true
+    }
+  ]
+}

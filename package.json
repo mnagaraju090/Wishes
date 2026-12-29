@@ -1,0 +1,23 @@
+{
+  "name": "forever-with-you-2027",
+  "version": "1.0.0",
+  "description": "Forever With You - A New Beginning 2027 | Cinematic Interactive Romantic New Year Surprise Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "new-year-2027",
+    "romantic",
+    "express",
+    "gsap",
+    "threejs",
+    "surprise"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}
