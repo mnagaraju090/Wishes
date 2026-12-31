@@ -121,7 +121,6 @@
 
     renderPromises();
     renderGallery();
-    populateSettingsForm();
   }
 
   /* ------------------------------------------------------------------------
@@ -771,92 +770,6 @@
     }
   }
 
-  /* ------------------------------------------------------------------------
-     Personalize / Settings Modal
-  ------------------------------------------------------------------------ */
-  function populateSettingsForm() {
-    const cfg = appState.config;
-    if (!cfg) return;
-    const rec = document.getElementById('cfg-recipient');
-    const snd = document.getElementById('cfg-sender');
-    const dt = document.getElementById('cfg-target-date');
-    const ht = document.getElementById('cfg-hero-title');
-    const ll = document.getElementById('cfg-love-letter');
-    const gm = document.getElementById('gentle-mode-toggle');
-
-    if (rec) rec.value = cfg.recipientName || '';
-    if (snd) snd.value = cfg.senderName || '';
-    if (ht) ht.value = cfg.heroTitle || '';
-    if (ll) ll.value = cfg.loveLetter || '';
-    if (dt && cfg.targetDate) {
-      const parsed = new Date(cfg.targetDate);
-      if (!Number.isNaN(parsed.getTime())) {
-        const pad = (n) => String(n).padStart(2, '0');
-        dt.value = `${parsed.getFullYear()}-${pad(parsed.getMonth() + 1)}-${pad(parsed.getDate())}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
-      }
-    }
-    if (gm && window.EffectsEngine) gm.checked = window.EffectsEngine.isGentleMode();
-  }
-
-  function initSettingsModal() {
-    const openBtn = document.getElementById('open-settings-btn');
-    const modal = document.getElementById('settings-modal');
-    const form = document.getElementById('settings-form');
-    const gentleToggle = document.getElementById('gentle-mode-toggle');
-
-    if (openBtn && modal) {
-      openBtn.addEventListener('click', () => { populateSettingsForm(); modal.classList.remove('hidden'); });
-    }
-    document.querySelectorAll('.modal-tab').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.dataset.tab;
-        document.querySelectorAll('.modal-tab').forEach((t) => t.classList.toggle('active', t === tab));
-        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.dataset.panel === target));
-      });
-    });
-
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const payload = {
-          recipientName: document.getElementById('cfg-recipient').value,
-          senderName: document.getElementById('cfg-sender').value,
-          heroTitle: document.getElementById('cfg-hero-title').value,
-          loveLetter: document.getElementById('cfg-love-letter').value
-        };
-        const dateVal = document.getElementById('cfg-target-date').value;
-        if (dateVal) payload.targetDate = dateVal;
-        try {
-          const res = await fetch('/api/config', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.error || 'Save failed.');
-          appState.config = data.config;
-          applyConfigToDOM();
-          if (window.CountdownController && payload.targetDate) {
-            window.CountdownController.setTargetDate(payload.targetDate);
-          }
-          closeModal('settings-modal');
-          showToast('Saved! Your storybook is updated. ❤️');
-        } catch (err) {
-          showToast(err.message);
-        }
-      });
-    }
-
-    if (gentleToggle) {
-      gentleToggle.addEventListener('change', () => {
-        if (window.EffectsEngine) {
-          window.EffectsEngine.setGentleMode(gentleToggle.checked);
-          showToast(gentleToggle.checked ? 'Gentle Performance Mode enabled.' : 'Full 3D book effects enabled.');
-        }
-      });
-    }
-  }
-
   function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
@@ -867,7 +780,7 @@
       el.addEventListener('click', () => closeModal(el.dataset.close));
     });
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') ['lightbox-modal', 'upload-modal', 'settings-modal'].forEach(closeModal);
+      if (e.key === 'Escape') ['lightbox-modal', 'upload-modal'].forEach(closeModal);
       const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
       if (lbOpen && e.key === 'ArrowLeft') document.getElementById('lb-prev').click();
       if (lbOpen && e.key === 'ArrowRight') document.getElementById('lb-next').click();
@@ -939,7 +852,6 @@
     initLightbox();
     initPhotoUpload();
     initCelebrationButtons();
-    initSettingsModal();
     initModals();
 
     if (window.EffectsEngine) window.EffectsEngine.init();

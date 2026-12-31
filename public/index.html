@@ -45,10 +45,6 @@
         <i class="fa-solid fa-rotate"></i>
         <span class="pill-text" id="rotate-btn-text">Landscape</span>
       </button>
-      <button id="open-settings-btn" class="icon-pill" type="button" title="Personalize this surprise" aria-label="Personalize">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
-        <span class="pill-text">Customize</span>
-      </button>
     </div>
   </header>
 
@@ -821,71 +817,6 @@
           <span class="btn-label"><i class="fa-solid fa-upload"></i> Save To Our Album</span>
         </button>
       </form>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       PERSONALIZE / CUSTOMIZE MODAL
-  ========================================================== -->
-  <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Personalize surprise">
-    <div class="modal-backdrop" data-close="settings-modal"></div>
-    <div class="modal-card modal-card-wide glass-card">
-      <button class="modal-close" data-close="settings-modal" type="button" aria-label="Close">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <h3 class="modal-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Personalize Your Storybook</h3>
-      <p class="modal-subtitle">Every change saves immediately to your local configuration file.</p>
-
-      <div class="modal-tabs" role="tablist">
-        <button class="modal-tab active" data-tab="tab-details" type="button">Details &amp; Letter</button>
-        <button class="modal-tab" data-tab="tab-music" type="button">Effects</button>
-      </div>
-
-      <form id="settings-form" class="modal-form tab-panel active" data-panel="tab-details">
-        <div class="form-row">
-          <div class="form-field">
-            <label for="cfg-recipient">Recipient's Name</label>
-            <input id="cfg-recipient" type="text" maxlength="80" placeholder="e.g. Aisha / My Future Wife" />
-          </div>
-          <div class="form-field">
-            <label for="cfg-sender">Your Sign-off Name</label>
-            <input id="cfg-sender" type="text" maxlength="80" placeholder="e.g. Forever Yours" />
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="cfg-target-date">Countdown Date &amp; Time</label>
-          <input id="cfg-target-date" type="datetime-local" />
-        </div>
-
-        <div class="form-field">
-          <label for="cfg-hero-title">Hero Heading</label>
-          <input id="cfg-hero-title" type="text" maxlength="160" />
-        </div>
-
-        <div class="form-field">
-          <label for="cfg-love-letter">Personal Love Letter</label>
-          <textarea id="cfg-love-letter" rows="7" maxlength="5000"></textarea>
-        </div>
-
-        <button type="submit" class="btn-romantic btn-full">
-          <span class="btn-glow"></span>
-          <span class="btn-label"><i class="fa-solid fa-floppy-disk"></i> Save Personalization</span>
-        </button>
-      </form>
-
-      <div class="tab-panel" data-panel="tab-music">
-        <div class="perf-toggle-box">
-          <div>
-            <strong>Gentle Performance Mode</strong>
-            <p>Reduces background particles &amp; disables 3D WebGL starfield for battery-saving or older devices.</p>
-          </div>
-          <label class="switch">
-            <input id="gentle-mode-toggle" type="checkbox" />
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
     </div>
   </div>
 
